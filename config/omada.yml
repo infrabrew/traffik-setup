@@ -1,0 +1,30 @@
+# Omada Controller Routing
+# Omada runs on the host at https://192.168.0.144:8043
+
+http:
+  routers:
+    # Route for external access (via Cloudflare Tunnel on HTTP)
+    omada-external:
+      entryPoints:
+        - web
+      rule: "Host(`omada.infrabrew.com`)"
+      service: omada
+
+    # Route for internal access (direct HTTPS)
+    omada-internal:
+      entryPoints:
+        - websecure
+      rule: "Host(`omada.infrabrew.com`)"
+      service: omada
+      tls: {}
+
+  services:
+    omada:
+      loadBalancer:
+        servers:
+          - url: "https://192.168.0.144:8043"
+        serversTransport: omada-transport
+
+  serversTransports:
+    omada-transport:
+      insecureSkipVerify: true  # Omada uses self-signed cert

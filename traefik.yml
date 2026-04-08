@@ -1,0 +1,36 @@
+api:
+  dashboard: true
+  insecure: true  # Dashboard accessible on :8080 internally
+
+entryPoints:
+  # HTTP - Cloudflare Tunnel connects here
+  web:
+    address: ":80"
+
+  # HTTPS - For internal/local access with self-signed or custom certs
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: traefik-proxy
+  file:
+    directory: /config
+    watch: true
+
+# Since Cloudflare handles external SSL, we use a default cert for internal HTTPS
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /certs/cert.pem
+        keyFile: /certs/key.pem
+
+log:
+  level: INFO
+
+accessLog:
+  filePath: "/var/log/traefik/access.log"
+  bufferingSize: 100

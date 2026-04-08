@@ -1,0 +1,28 @@
+# Template for adding more services
+# Copy and modify this template for each new service
+
+# Example: Adding a new service
+# http:
+#   routers:
+#     myservice:
+#       entryPoints:
+#         - https
+#       rule: "Host(`myservice.infrabrew.com`)"
+#       service: myservice
+#       tls:
+#         certResolver: letsencrypt
+#
+#   services:
+#     myservice:
+#       loadBalancer:
+#         servers:
+#           - url: "http://192.168.0.144:PORT"
+
+# For Docker containers, you can use labels instead:
+# labels:
+#   - "traefik.enable=true"
+#   - "traefik.http.routers.myapp.entrypoints=https"
+#   - "traefik.http.routers.myapp.rule=Host(`myapp.infrabrew.com`)"
+#   - "traefik.http.routers.myapp.tls=true"
+#   - "traefik.http.routers.myapp.tls.certresolver=letsencrypt"
+#   - "traefik.http.services.myapp.loadbalancer.server.port=8080"

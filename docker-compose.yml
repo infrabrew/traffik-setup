@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # HTTP for Cloudflare Tunnel to connect to
+      - "80:80"
+      # HTTPS for local/internal access
+      - "443:443"
+      # Traefik Dashboard (internal only)
+      - "8080:8080"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/traefik.yml:ro
+      - ./config:/config:ro
+      - ./certs:/certs:ro
+    networks:
+      - traefik-proxy
+    labels:
+      - "traefik.enable=true"
+      # Dashboard on internal network
+      - "traefik.http.routers.dashboard.entrypoints=websecure"
+      - "traefik.http.routers.dashboard.rule=Host(`traefik.infrabrew.com`)"
+      - "traefik.http.routers.dashboard.tls=true"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
+      - "traefik.http.middlewares.dashboard-auth.basicauth.users=admin:$$apr1$$YOURPASSWORDHASH"
+
+networks:
+  traefik-proxy:
+    name: traefik-proxy
+    driver: bridge
