@@ -1,5 +1,5 @@
 # ==============================================================================
-# PROJECT:   SWIFTLLM
+# PROJECT:   traffik-setup
 # FILE:      services-template.yml
 # PATH:      /config/services-template.yml
 # AUTHOR:    Peter A. Aldrich Jr.
@@ -50,5 +50,5 @@
 # ------------------------------------------------------------------------------
 # END OF FILE: services-template.yml
 # REPO PATH:   /traffik-setup/config/services-template.yml
-# (c) 2026 SWIFTLLM | Apache 2.0 License
+# (c) 2026 traffik-setup | Apache 2.0 License
 # ------------------------------------------------------------------------------
