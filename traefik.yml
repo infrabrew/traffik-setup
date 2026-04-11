@@ -1,5 +1,5 @@
 # ==============================================================================
-# PROJECT:   SWIFTLLM
+# PROJECT:   traffik-setup
 # FILE:      traefik.yml
 # PATH:      /traefik.yml
 # AUTHOR:    Peter A. Aldrich Jr.
@@ -58,5 +58,5 @@ accessLog:
 # ------------------------------------------------------------------------------
 # END OF FILE: traefik.yml
 # REPO PATH:   /traffik-setup/traefik.yml
-# (c) 2026 SWIFTLLM | Apache 2.0 License
+# (c) 2026 traffik-setup | Apache 2.0 License
 # ------------------------------------------------------------------------------
