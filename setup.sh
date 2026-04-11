@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# PROJECT:   SWIFTLLM
+# PROJECT:   traffik-setup
 # FILE:      setup.sh
 # PATH:      /setup.sh
 # AUTHOR:    Peter A. Aldrich Jr.
@@ -242,5 +242,5 @@ echo -e "${GREEN}==========================================${NC}"
 # ------------------------------------------------------------------------------
 # END OF FILE: setup.sh
 # REPO PATH:   /traffik-setup/setup.sh
-# (c) 2026 SWIFTLLM | Apache 2.0 License
+# (c) 2026 traffik-setup | Apache 2.0 License
 # ------------------------------------------------------------------------------
