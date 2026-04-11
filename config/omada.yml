@@ -1,5 +1,5 @@
 # ==============================================================================
-# PROJECT:   SWIFTLLM
+# PROJECT:   traffik-setup
 # FILE:      omada.yml
 # PATH:      /config/omada.yml
 # AUTHOR:    Peter A. Aldrich Jr.
@@ -52,5 +52,5 @@ http:
 # ------------------------------------------------------------------------------
 # END OF FILE: omada.yml
 # REPO PATH:   /traffik-setup/config/omada.yml
-# (c) 2026 SWIFTLLM | Apache 2.0 License
+# (c) 2026 traffik-setup | Apache 2.0 License
 # ------------------------------------------------------------------------------
